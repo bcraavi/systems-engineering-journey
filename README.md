@@ -32,3 +32,4 @@ A long-term, slow-churn, **visual-first** learning log dedicated to going deep i
 | --- | --- | --- |
 | 2026-12-20 | Day 0 | Created repo & completed baseline systems assessment |
 | 2026-12-20 | Lesson 01 | Memory Hierarchy & Why Speed ≠ Size (with visual explainer) |
+| 2026-12-20 | Lesson 01b | Active Parameters, GPU Spillover & Memory Bandwidth |
