@@ -1,30 +1,49 @@
-# 3-Year Systems Engineering Roadmap (Draft)
+# 3-Year Systems Engineering Roadmap (Personalized)
 
-> This is a **living draft**. After the Day 0 baseline questions in [assessments/day-0-baseline.md](assessments/day-0-baseline.md), we will tailor the depth, order, and visual topics to match what you already know.
+> Calibrated on **2026-12-20** from [assessments/day-0-baseline.md](assessments/day-0-baseline.md).  
+> Visual-first, zero coding, slow churn. Anchored to GCP, Cloud Run/GKE, local LLMs, and real-world traffic spikes.
 
-## Year 1 — How a Single Machine Actually Works
-*Goal: Build sharp intuition for what happens inside one server, container, or GPU box.*
+## Year 1 — How a Single Machine & Request Actually Work
+*Goal: Turn "black boxes" (memory, CPU, disk, network) into crystal-clear visual mental models.*
 
-- CPU, cores, threads, and why context switching costs time
-- Memory hierarchy (registers → L1/L2/L3 cache → RAM → SSD → network) & latency numbers every engineer should know
-- Storage, disk I/O, sequential vs random reads/writes, and why databases care
-- OS basics: processes, syscalls, virtual memory, file descriptors, and bottlenecks
-- Networking on the wire: TCP vs UDP, TLS handshakes, HTTP/2 & HTTP/3, keep-alive, connection pooling
+- [x] **Day 0:** Baseline assessment & learning profile
+- [ ] **01 — Memory, Latency & Why Speed ≠ Size** *(In progress)*
+  - CPU cache vs RAM vs VRAM vs SSD vs Network (visual scale)
+  - Why Apple Silicon swap destroys speed even when you have 1 TB of disk
+  - Why local LLM token speed is usually **memory-bandwidth bound**
+- [ ] **02 — The Hidden Hops of a Request**
+  - DNS, TCP handshake, TLS handshake, HTTP keep-alive, and speed-of-light latency (East vs West Coast)
+- [ ] **03 — Queues vs Orchestrators (Fixing the Pub/Sub Mental Model)**
+  - Pub/Sub as a shock absorber vs Workflows/Airflow as a conductor
+  - Producer/consumer decoupling & handling bursty spikes
+- [ ] **04 — Inside a Container / Pod**
+  - Processes, threads, file descriptors, memory leaks, and *why* "restart the pod" works (and what it hides)
+- [ ] **05 — Disk & Storage Under the Hood**
+  - Sequential vs random I/O, SSD vs HDD, why databases obsess over disk layout
 
-## Year 2 — Making Systems Fast & Reliable at Scale
-*Goal: Move from "it works" to "it's fast, cheap, and doesn't fall over."*
+## Year 2 — Making Systems Fast & Reliable Under Load
+*Goal: Move from "scale up the cluster" to pinpointing exact bottlenecks and absorbing spikes.*
 
-- Queues, backpressure, load shedding, rate limiting, and retry storms
-- Caching strategies (CDN, in-memory, DB buffer pool), cache invalidation, and thundering herds
-- Databases under the hood: indexes (B-trees vs LSM trees), read/write amplification, replication, sharding, transactions
-- Load balancing, autoscaling, tail latency (p50 vs p95 vs p99), and Little's Law
-- Observability & profiling: finding the *real* bottleneck instead of guessing
+- [ ] **06 — Why Autoscaling Loses to Instant Spikes (The Bot-Drop Problem)**
+  - Cold starts, autoscaling lag, rate limiting, load shedding, and backpressure
+- [ ] **07 — Finding the Real Bottleneck (1s → 8s)**
+  - p50 vs p95 vs p99 tail latency, Little's Law, connection pools, and retry storms
+- [ ] **08 — Databases by Access Pattern**
+  - Relational (Postgres/Spanner) vs Key-Value (Redis) vs Document vs Columnar (BigQuery) vs Vector DBs
+  - Indexes visually (why scanning beats searching? never — B-trees vs full scans)
+- [ ] **09 — Caching Beyond "Same Question, Same Answer"**
+  - Browser, CDN, API, Redis, DB buffer pool — plus invalidation & thundering herds
+- [ ] **10 — Multi-Region Failover & Reliability**
+  - Active-active vs active-passive, blast radius, DNS failover, and consistency trade-offs
 
 ## Year 3 — Distributed Systems & AI Systems Engineering
-*Goal: Understand complex multi-node architectures and modern AI/inference performance.*
+*Goal: Think like a Staff Systems Architect for both cloud platforms and AI workloads.*
 
-- Consensus, consistency vs availability (CAP / PACELC), clocks, and partial failures
-- Event-driven architectures, logs (Kafka/Pub/Sub), idempotency, and exactly-once illusions
-- GPU & AI inference systems: VRAM, memory bandwidth vs compute (roofline model), KV cache, batching, quantization, speculative decoding
-- Multi-agent system performance: orchestration latency, tool-call bottlenecks, context-window economics, caching prompts
-- Capacity planning, cost-per-request optimization, and architecture trade-off reviews
+- [ ] **11 — Distributed Systems Truths**
+  - Partial failures, idempotency, clocks, replication, sharding, and CAP/PACELC
+- [ ] **12 — GPU & LLM Inference Physics**
+  - Prefill vs decode, VRAM sizing, KV cache, batching, quantization, and roofline intuition
+- [ ] **13 — Multi-Agent System Performance**
+  - Serial vs parallel tool calls, prompt caching, streaming UX, and cost-per-task engineering
+- [ ] **14 — Capacity Planning & Architecture Trade-offs**
+  - Back-of-the-envelope math, cost vs latency vs reliability triangles

@@ -13,9 +13,9 @@ A long-term, slow-churn, **visual-first** learning log dedicated to going deep i
 ```text
 .
 ├── README.md              # You are here
-├── ROADMAP.md             # Living 3-year roadmap (calibrated after Day 0 baseline)
+├── ROADMAP.md             # Personalized 3-year roadmap
 ├── assessments/           # Baseline check-ins & milestone reflections
-│   └── day-0-baseline.md  # Initial diagnostic questions & starting profile
+│   └── day-0-baseline.md  # Calibrated starting profile
 ├── notes/                 # Concept notes & mental models (one topic at a time)
 ├── diagrams/              # Mermaid diagrams & architecture breakdowns
 └── images/                # Generated visual explainers & illustrations
@@ -30,4 +30,5 @@ A long-term, slow-churn, **visual-first** learning log dedicated to going deep i
 ## Progress Log
 | Date | Session | Topic / Milestone |
 | --- | --- | --- |
-| 2026-12-20 | Day 0 | Created repo & started baseline systems assessment |
+| 2026-12-20 | Day 0 | Created repo & completed baseline systems assessment |
+| 2026-12-20 | Lesson 01 | Memory Hierarchy & Why Speed ≠ Size (with visual explainer) |

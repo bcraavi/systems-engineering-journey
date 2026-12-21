@@ -1,20 +1,30 @@
 # Day 0 — Baseline Systems Engineering Assessment
 
 **Date:** 2026-12-20  
-**Status:** Waiting for answers
+**Status:** Completed — Profile calibrated
 
-## Goal
-Before locking in our Year 1–3 learning plan, map out what you already know intuitively from DevOps, SRE, GCP, APIs, and AI work — and spot the exact gaps worth filling first.
+## Starting Profile
+- **Role / Background:** Business → DevOps / SRE → Forward Deployed Engineer
+- **Learning Style:** Visual-first (diagrams, mental models, real-world analogies). **No coding.**
+- **Target Pace:** Slow churn over ~3 years.
 
-## Diagnostic Questions
-1. **End-to-End Request Flow:** When a user hits an API or AI agent you deployed on GCP and gets a response, walk me through every hop you think happens — from the moment they click send to the moment the answer shows up on their screen.
-2. **Slowness & Bottlenecks:** Suppose one of your deployed apps or agents suddenly feels slow (say, jumping from 1 second to 8 seconds). How do you currently figure out *where* the time is being spent?
-3. **Scaling & Traffic Spikes:** If 1,000 users hit your service at the exact same second instead of 10, what do you think breaks first — and why?
-4. **Local Models & Hardware:** When you run an LLM locally, what limits how fast it generates tokens? (Memory, GPU, CPU, disk, something else?)
-5. **Storage & Data:** Have you ever had to choose between a database, a cache, a bucket (like GCS), or a queue (like Pub/Sub)? How did you decide which one to use?
-6. **Reliability:** What's a real outage, failure, or weird production behavior you've seen (or worried about) in your DevOps/SRE work?
+## Strengths (What You Already Intuitively Know)
+1. **Cloud & Network Macro-Flow:** Solid big-picture view of request travel (packets → router → fiber → public internet → nearest GCP edge → region), load balancers, Secret Manager, API gateways (Apigee), and private cloud backbone vs public internet.
+2. **AI / Agent Architecture:** Understands edge-vs-backend pipelines (local transcription + cloud refinement), multi-step agent behavior, and agent-specific failure modes like looping.
+3. **Autoscaling & Capacity Awareness:** Knows cold starts, pre-allocated (warm) capacity, max scaling thresholds, and real-world bot traffic spikes (e.g., high-demand product drops).
+4. **Hardware Awareness (Local LLMs):** Correctly distinguishes discrete GPU VRAM (Linux/Windows) from unified memory (Apple Silicon) and knows storage capacity isn't the bottleneck for model size.
+5. **High-Level Data Roles:** Understands *why* caches exist (avoid recomputing repeated answers) and *why* object storage (GCS) exists (large blobs, cross-cloud transfers).
+6. **Production Resilience Instincts:** Familiar with multi-region failover (East/Central → West latency trade-off), microservices, log inspection, pod restarts, and WAF/IP blocking.
 
----
+## High-Leverage Gaps (Where We'll Focus First)
+| Area | Current Mental Model | Next Unlock |
+| --- | --- | --- |
+| **Memory & Speed vs Size** | "Not sure about memory; disk is huge so it's fine" | Latency hierarchy (CPU cache → RAM/VRAM → SSD → Network) & **memory bandwidth** (why LLMs are limited by how fast bytes move, not disk size) |
+| **Queues vs Orchestrators** | Views Pub/Sub as a rule-based orchestrator | **Decoupling & shock absorbers**: Pub/Sub/queues vs workflow orchestrators (and how they absorb Pokemon-drop-style spikes) |
+| **Hidden Request Hops** | Packets → router → GCP | DNS, TCP/TLS handshakes, connection pooling, and speed-of-light latency across regions |
+| **Inside a Bottleneck** | Check CPU/RAM, scale cluster, restart pod | Queuing delay, thread/worker pools, downstream timeouts, **autoscaling lag**, tail latency (p99), and *why* pod restarts temporarily fix bugs |
+| **Databases by Design** | Knows they have pros/cons, fuzzy on details | Choosing SQL, NoSQL, Key-Value, Columnar, and Vector DBs based on **access patterns** |
 
-## Responses & Calibration
-*To be filled in after Day 0 conversation.*
+## Calibration Decision
+- **Start here:** **Year 1, Topic 1 — Memory, Latency, and Why Speed ≠ Size** (anchored directly to local LLMs on Mac/GPU and cloud containers).
+- **Next up after that:** **Queues vs Orchestrators** (fixing the Pub/Sub mental model using the bot-drop spike scenario).
